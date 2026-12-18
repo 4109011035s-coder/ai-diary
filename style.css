@@ -688,3 +688,67 @@ button {
     justify-content: flex-end;
   }
 }
+
+/* =================================
+   AI Diary｜Conversation Details
+================================= */
+
+/* 閱讀內容區域 */
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 日期與平台 */
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #E9E9E1;
+  color: #8B938B;
+  font-size: 12px;
+}
+
+/* 每個內容區塊 */
+.detail-section {
+  padding: 18px 20px;
+  background: #F7F6F1;
+  border-radius: 10px;
+}
+
+/* 區塊標題 */
+.detail-section h3 {
+  margin: 0 0 12px;
+  color: #50695A;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 內容文字 */
+.detail-section p {
+  margin: 0;
+  color: #505A51;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 分享網址 */
+.detail-section a {
+  color: #718879;
+  font-size: 13px;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.detail-section a:hover {
+  color: #50695A;
+}
+
+/* 閱讀視窗標題 */
+.detail-modal .modal-header h2 {
+  overflow-wrap: anywhere;
+}
