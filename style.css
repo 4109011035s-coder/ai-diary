@@ -591,3 +591,100 @@ button {
     gap: 0;
   }
 }
+
+/* =================================
+   AI Diary｜Conversation List
+================================= */
+
+/* 對話清單 */
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* 單筆對話 */
+.conversation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  background: #FFFFFF;
+  border: 1px solid #E9E9E1;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+/* 滑鼠移上去的效果 */
+.conversation-item:hover {
+  border-color: #B8C9BB;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(60, 80, 60, 0.06);
+}
+
+/* 左側主要資訊 */
+.conversation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation-info h3 {
+  margin: 0 0 8px;
+  color: #50695A;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.conversation-info p {
+  margin: 0;
+  color: #8B938B;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* 日期與平台資訊 */
+.conversation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  color: #A0A79F;
+  font-size: 11px;
+}
+
+/* 右側操作區 */
+.conversation-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conversation-actions button {
+  padding: 8px 12px;
+  border: 1px solid #E5E7DF;
+  border-radius: 7px;
+  background: #F7F6F1;
+  color: #718879;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.conversation-actions button:hover {
+  background: #F0F1E9;
+}
+
+/* 手機版排列 */
+@media (max-width: 600px) {
+  .conversation-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .conversation-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
