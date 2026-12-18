@@ -134,18 +134,24 @@
           </button>
         </div>
 
-        <div class="empty-state">
-          <div class="empty-icon">✧</div>
-          <h3>你的知識書房，正在等待第一筆紀錄。</h3>
-          <p>
-            把重要的 AI 對話收藏起來，
-            再加上自己的想法與反思。
-          </p>
+       
+<!-- 尚未有對話時顯示 -->
+<div class="empty-state" id="empty-state">
+  <div class="empty-icon">✧</div>
+  <h3>你的知識書房，正在等待第一筆紀錄。</h3>
+  <p>
+    把重要的 AI 對話收藏起來，
+    再加上自己的想法與反思。
+  </p>
 
-          <button class="primary-button" id="open-modal">
-            + 新增一筆對話
-          </button>
-        </div>
+  <button class="primary-button" id="open-modal">
+    + 新增一筆對話
+  </button>
+</div>
+
+<!-- 有對話紀錄時，顯示在這個清單中 -->
+<div class="conversation-list" id="conversation-list"></div>
+
 
       </section>
 
