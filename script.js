@@ -34,3 +34,48 @@ conversationModal.addEventListener("click", function(event) {
     closeModal();
   }
 });
+
+// =================================
+// AI Diary｜建立本機資料庫
+// =================================
+
+// 資料庫名稱
+const DB_NAME = "AIDiaryDB";
+
+// 資料庫版本
+const DB_VERSION = 1;
+
+// 儲存資料庫的變數
+let db;
+
+// 開啟資料庫
+function openDatabase() {
+  const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+  // 第一次建立資料庫時，設定資料表
+  request.onupgradeneeded = function(event) {
+    const database = event.target.result;
+
+    // 建立「對話紀錄」資料表
+    if (!database.objectStoreNames.contains("conversations")) {
+      database.createObjectStore("conversations", {
+        keyPath: "id",
+        autoIncrement: true
+      });
+    }
+  };
+
+  // 資料庫開啟成功
+  request.onsuccess = function(event) {
+    db = event.target.result;
+    console.log("AI Diary 資料庫建立成功！");
+  };
+
+  // 資料庫開啟失敗
+  request.onerror = function(event) {
+    console.error("資料庫開啟失敗：", event.target.error);
+  };
+}
+
+// 網頁載入後，開啟資料庫
+openDatabase();
