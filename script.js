@@ -183,6 +183,7 @@ actions.append(viewButton, editButton);
   });
 }
 
+
 // 點擊「儲存對話」時執行
 conversationForm.addEventListener("submit", function(event) {
   // 避免表單提交後重新整理網頁
@@ -210,11 +211,33 @@ conversationForm.addEventListener("submit", function(event) {
   const transaction = db.transaction(["conversations"], "readwrite");
   const store = transaction.objectStore("conversations");
 
-  store.add(conversation);
+  if (editingConversationId !== null) {
+    // 編輯模式：保留原本 ID，更新原紀錄
+    conversation.id = editingConversationId;
+    store.put(conversation);
+  } else {
+    // 新增模式：建立一筆新紀錄
+    store.add(conversation);
+  }
 
   // 儲存成功
   transaction.oncomplete = function() {
-    alert("對話紀錄已成功儲存！");
+    alert(
+      editingConversationId !== null
+        ? "對話紀錄已成功更新！"
+        : "對話紀錄已成功儲存！"
+    );
+
+    // 重設編輯狀態
+    editingConversationId = null;
+
+    // 恢復表單標題
+    document.querySelector("#conversation-modal .modal-header h2").textContent =
+      "新增對話紀錄";
+
+    // 恢復儲存按鈕文字
+    document.querySelector("#conversation-form button[type='submit']").textContent =
+      "儲存對話";
 
     // 清空表單
     conversationForm.reset();
@@ -232,6 +255,7 @@ conversationForm.addEventListener("submit", function(event) {
     console.error("儲存錯誤：", transaction.error);
   };
 });
+
 
 
 // =================================
