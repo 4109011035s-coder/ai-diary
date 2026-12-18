@@ -291,6 +291,62 @@
 
   </div>
 
+<!-- 查看完整對話視窗 -->
+<div class="modal-overlay" id="detail-modal">
+
+  <div class="modal detail-modal">
+
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">CONVERSATION DETAILS</p>
+        <h2 id="detail-title">對話標題</h2>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        id="close-detail-modal"
+        aria-label="關閉視窗"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="detail-content">
+
+      <div class="detail-meta">
+        <span id="detail-date"></span>
+        <span id="detail-platform"></span>
+      </div>
+
+      <div class="detail-section">
+        <h3>我的原始 Prompt</h3>
+        <p id="detail-prompt"></p>
+      </div>
+
+      <div class="detail-section">
+        <h3>AI 回覆</h3>
+        <p id="detail-response"></p>
+      </div>
+
+      <div class="detail-section">
+        <h3>我的個人筆記</h3>
+        <p id="detail-notes"></p>
+      </div>
+
+      <div class="detail-section">
+        <h3>原始分享網址</h3>
+        <a id="detail-url" target="_blank" rel="noopener noreferrer">
+          查看原始對話
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
   <script src="script.js"></script>
 
 </body>
