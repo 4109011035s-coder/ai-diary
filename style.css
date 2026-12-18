@@ -1,0 +1,29 @@
+
+/* AI Diary：網站基本外觀 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  background-color: #f7f6f2;
+  color: #343b36;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+}
+
+h1 {
+  color: #527565;
+  font-size: 36px;
+}
+
+h2 {
+  margin-top: 40px;
+  color: #526b60;
+}
+
+p {
+  line-height: 1.8;
+  color: #68736c;
+}
