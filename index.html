@@ -4,15 +4,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Diary｜我的 AI 對話日記</title>
+  <title>AI Diary｜我的 AI 知識書房</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>AI Diary</h1>
-  <p>收藏對話，整理想法，留下自己的知識軌跡。</p>
 
-  <h2>我的 AI 對話日記</h2>
-  <p>這裡將成為你整理 AI 對話與個人筆記的空間。</p>
+<body>
+
+  <div class="app-container">
+
+    <!-- 左側導覽列 -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <h1>AI Diary<span>.</span></h1>
+        <p>MY KNOWLEDGE SPACE</p>
+      </div>
+
+      <nav class="navigation">
+        <p class="nav-label">WORKSPACE</p>
+
+        <a href="#" class="nav-item active">
+          <span>⌂</span>
+          首頁
+        </a>
+
+        <a href="#" class="nav-item">
+          <span>▤</span>
+          AI 對話紀錄
+        </a>
+
+        <a href="#" class="nav-item">
+          <span>✎</span>
+          我的筆記
+        </a>
+
+        <a href="#" class="nav-item">
+          <span>◇</span>
+          標籤分類
+        </a>
+
+        <p class="nav-label">PERSONAL</p>
+
+        <a href="#" class="nav-item">
+          <span>♡</span>
+          我的收藏
+        </a>
+
+        <a href="#" class="nav-item">
+          <span>↗</span>
+          資料匯出
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>YOUR IDEAS MATTER.</p>
+        <p>讓每一次思考，都留下痕跡。</p>
+      </div>
+
+    </aside>
+
+
+    <!-- 右側主要內容 -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <p>我的知識書房 / 首頁</p>
+        <div class="profile">MY SPACE</div>
+      </header>
+
+
+      <!-- 歡迎區域 -->
+      <section class="welcome-section">
+        <p class="eyebrow">A SPACE FOR YOUR THOUGHTS</p>
+
+        <h2>讓每一次對話，<br>都成為自己的知識。</h2>
+
+        <p class="welcome-description">
+          收藏 AI 對話、記錄個人想法，
+          慢慢累積屬於自己的知識軌跡。
+        </p>
+      </section>
+
+
+      <!-- 搜尋區域 -->
+      <section class="search-section">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="搜尋對話標題、關鍵字或筆記內容..."
+        >
+      </section>
+
+
+      <!-- 數據統計 -->
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <p class="stat-label">CONVERSATIONS</p>
+          <h3>0</h3>
+          <p>AI 對話紀錄</p>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">PERSONAL NOTES</p>
+          <h3>0</h3>
+          <p>個人筆記</p>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">NEED REVIEW</p>
+          <h3>0</h3>
+          <p>待確認內容</p>
+        </div>
+
+      </section>
+
+
+      <!-- 主要功能區域 -->
+      <section class="content-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>最近的對話</h2>
+          </div>
+
+          <button class="text-button">
+            查看全部 →
+          </button>
+        </div>
+
+        <div class="empty-state">
+          <div class="empty-icon">✧</div>
+          <h3>你的知識書房，正在等待第一筆紀錄。</h3>
+          <p>
+            把重要的 AI 對話收藏起來，
+            再加上自己的想法與反思。
+          </p>
+
+          <button class="primary-button">
+            + 新增一筆對話
+          </button>
+        </div>
+
+      </section>
+
+
+      <!-- 個人筆記區域 -->
+      <section class="content-section notes-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MY REFLECTIONS</p>
+            <h2>最近的個人筆記</h2>
+          </div>
+        </div>
+
+        <div class="note-placeholder">
+          <p>✎</p>
+          <span>在這裡留下你從對話中獲得的想法。</span>
+        </div>
+
+      </section>
+
+      <footer class="page-footer">
+        AI Diary © 2026 · Your personal knowledge space.
+      </footer>
+
+    </main>
+
+  </div>
+
   <script src="script.js"></script>
+
 </body>
 </html>
