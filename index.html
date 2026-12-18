@@ -175,6 +175,119 @@
 
   </div>
 
+  <!-- 新增對話視窗 -->
+  <div class="modal-overlay" id="conversation-modal">
+
+    <div class="modal">
+
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">NEW CONVERSATION</p>
+          <h2>新增對話紀錄</h2>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          id="close-modal"
+          aria-label="關閉視窗"
+        >
+          ×
+        </button>
+      </div>
+
+      <form id="conversation-form">
+
+        <div class="form-group">
+          <label for="conversation-title">對話標題 *</label>
+          <input
+            type="text"
+            id="conversation-title"
+            placeholder="例如：AI Diary 網站開發"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="ai-platform">AI 平台／模型</label>
+            <input
+              type="text"
+              id="ai-platform"
+              placeholder="例如：ChatGPT、GPT-6"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="conversation-date">對話日期</label>
+            <input
+              type="date"
+              id="conversation-date"
+            >
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label for="conversation-url">原始分享網址</label>
+          <input
+            type="url"
+            id="conversation-url"
+            placeholder="https://..."
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="conversation-prompt">我的原始 Prompt</label>
+          <textarea
+            id="conversation-prompt"
+            rows="4"
+            placeholder="記錄當時向 AI 提出的問題..."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="conversation-response">AI 回覆</label>
+          <textarea
+            id="conversation-response"
+            rows="5"
+            placeholder="貼上 AI 的回答..."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="conversation-notes">我的個人筆記</label>
+          <textarea
+            id="conversation-notes"
+            rows="4"
+            placeholder="這次對話帶給我什麼想法？有哪些值得保存的內容？"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="secondary-button"
+            id="cancel-modal"
+          >
+            取消
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            儲存對話
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
   <script src="script.js"></script>
 
 </body>
