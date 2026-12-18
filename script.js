@@ -14,10 +14,26 @@ function openModal() {
   conversationModal.classList.add("show");
 }
 
+
 // 關閉表單視窗
 function closeModal() {
   conversationModal.classList.remove("show");
+
+  // 清除目前的編輯狀態
+  editingConversationId = null;
+
+  // 清空表單內容
+  conversationForm.reset();
+
+  // 恢復原本的表單標題
+  document.querySelector("#conversation-modal .modal-header h2").textContent =
+    "新增對話紀錄";
+
+  // 恢復儲存按鈕文字
+  document.querySelector("#conversation-form button[type='submit']").textContent =
+    "儲存對話";
 }
+
 
 // 點擊「新增一筆對話」時開啟
 openModalButton.addEventListener("click", openModal);
