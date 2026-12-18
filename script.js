@@ -47,6 +47,8 @@ const DB_VERSION = 1;
 
 // 儲存資料庫的變數
 let db;
+// 目前正在編輯的對話 ID
+let editingConversationId = null;
 
 // 開啟資料庫
 function openDatabase() {
