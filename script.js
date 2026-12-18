@@ -154,17 +154,29 @@ function renderConversations(conversations) {
     const actions = document.createElement("div");
     actions.className = "conversation-actions";
 
-    // 建立查看按鈕
-    const viewButton = document.createElement("button");
-    viewButton.type = "button";
-    viewButton.textContent = "查看";
 
-    // 點擊後開啟完整對話
-    viewButton.addEventListener("click", function() {
-      openConversationDetails(conversation);
-    });
+// 建立查看按鈕
+const viewButton = document.createElement("button");
+viewButton.type = "button";
+viewButton.textContent = "查看";
 
-    actions.append(viewButton);
+// 點擊後開啟完整對話
+viewButton.addEventListener("click", function() {
+  openConversationDetails(conversation);
+});
+
+// 建立編輯按鈕
+const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.textContent = "編輯";
+
+// 點擊後開啟編輯表單
+editButton.addEventListener("click", function() {
+  editConversation(conversation);
+});
+
+actions.append(viewButton, editButton);
+
     item.append(info, actions);
 
     conversationList.append(item);
