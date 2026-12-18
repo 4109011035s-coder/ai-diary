@@ -106,6 +106,7 @@ function loadConversations() {
 }
 
 // 將對話顯示在首頁
+
 function renderConversations(conversations) {
   // 依照儲存時間，由新到舊排列
   conversations.sort((a, b) => b.savedAt - a.savedAt);
@@ -146,7 +147,23 @@ function renderConversations(conversations) {
 
     meta.append(date, platform);
     info.append(title, description, meta);
-    item.append(info);
+
+    // 建立右側操作區
+    const actions = document.createElement("div");
+    actions.className = "conversation-actions";
+
+    // 建立查看按鈕
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.textContent = "查看";
+
+    // 點擊後開啟完整對話
+    viewButton.addEventListener("click", function() {
+      openConversationDetails(conversation);
+    });
+
+    actions.append(viewButton);
+    item.append(info, actions);
 
     conversationList.append(item);
   });
@@ -202,3 +219,66 @@ conversationForm.addEventListener("submit", function(event) {
   };
 });
 
+
+// =================================
+// AI Diary｜開啟完整對話
+// =================================
+
+// 取得閱讀視窗中的 HTML 元素
+const detailModal = document.getElementById("detail-modal");
+const closeDetailButton = document.getElementById("close-detail-modal");
+
+const detailTitle = document.getElementById("detail-title");
+const detailDate = document.getElementById("detail-date");
+const detailPlatform = document.getElementById("detail-platform");
+const detailPrompt = document.getElementById("detail-prompt");
+const detailResponse = document.getElementById("detail-response");
+const detailNotes = document.getElementById("detail-notes");
+const detailUrl = document.getElementById("detail-url");
+
+// 開啟完整對話視窗
+function openConversationDetails(conversation) {
+  // 填入對話資料
+  detailTitle.textContent = conversation.title;
+  detailDate.textContent = conversation.date || "未填寫日期";
+  detailPlatform.textContent = conversation.platform || "未填寫 AI 平台";
+
+  detailPrompt.textContent = conversation.prompt || "尚未填寫 Prompt";
+  detailResponse.textContent = conversation.response || "尚未填寫 AI 回覆";
+  detailNotes.textContent = conversation.notes || "尚未填寫個人筆記";
+
+  // 檢查分享網址是否為安全的 HTTP 或 HTTPS 網址
+  detailUrl.hidden = true;
+  detailUrl.removeAttribute("href");
+
+  if (conversation.url) {
+    try {
+      const parsedUrl = new URL(conversation.url);
+
+      if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") {
+        detailUrl.href = parsedUrl.href;
+        detailUrl.hidden = false;
+      }
+    } catch (error) {
+      console.log("分享網址格式不正確");
+    }
+  }
+
+  // 顯示閱讀視窗
+  detailModal.classList.add("show");
+}
+
+// 關閉閱讀視窗
+function closeDetailModal() {
+  detailModal.classList.remove("show");
+}
+
+// 點擊右上角 X 關閉
+closeDetailButton.addEventListener("click", closeDetailModal);
+
+// 點擊視窗外的背景關閉
+detailModal.addEventListener("click", function(event) {
+  if (event.target === detailModal) {
+    closeDetailModal();
+  }
+});
