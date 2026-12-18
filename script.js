@@ -296,3 +296,45 @@ detailModal.addEventListener("click", function(event) {
     closeDetailModal();
   }
 });
+
+// =================================
+// AI Diary｜編輯既有對話
+// =================================
+
+function editConversation(conversation) {
+  // 記住目前正在編輯的資料 ID
+  editingConversationId = conversation.id;
+
+  // 將原本資料帶入表單
+  document.getElementById("conversation-title").value =
+    conversation.title || "";
+
+  document.getElementById("ai-platform").value =
+    conversation.platform || "";
+
+  document.getElementById("conversation-date").value =
+    conversation.date || "";
+
+  document.getElementById("conversation-url").value =
+    conversation.url || "";
+
+  document.getElementById("conversation-prompt").value =
+    conversation.prompt || "";
+
+  document.getElementById("conversation-response").value =
+    conversation.response || "";
+
+  document.getElementById("conversation-notes").value =
+    conversation.notes || "";
+
+  // 修改表單標題
+  document.querySelector("#conversation-modal .modal-header h2").textContent =
+    "編輯對話紀錄";
+
+  // 修改儲存按鈕文字
+  document.querySelector("#conversation-form button[type='submit']").textContent =
+    "儲存修改";
+
+  // 開啟原本的表單視窗
+  openModal();
+}
